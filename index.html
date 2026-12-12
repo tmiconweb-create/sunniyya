@@ -495,7 +495,7 @@ async function pushToCloud() {
     await fetch(url, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'syncAll', data: appState })
     });
     setSyncStatus('Synced', 'bg-emerald-400');
@@ -512,8 +512,21 @@ async function pullFromCloud(notify = false) {
   }
   setSyncStatus('Loading...', 'bg-amber-400');
   try {
-    const res = await fetch(url);
-    const json = await res.json();
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(url + sep + 't=' + Date.now(), {
+      method: 'GET',
+      redirect: 'follow',
+      cache: 'no-store'
+    });
+    const text = await res.text();
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch (parseErr) {
+      setSyncStatus('Access Error', 'bg-red-400');
+      if (notify) alert('Google Apps Script Access Error! Apps Script Deploy ചെയ്യുമ്പോൾ "Who has access: Anyone" എന്ന് സെറ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് ഉറപ്പാക്കുക.');
+      return;
+    }
     if (json && json.status === 'ok' && json.data) {
       appState = Object.assign({}, appState, json.data);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -526,10 +539,13 @@ async function pullFromCloud(notify = false) {
         await pushToCloud();
         alert('Google Sheet initialized with current data!');
       }
+    } else {
+      setSyncStatus('Cloud Error', 'bg-amber-400');
+      if (notify) alert('Cloud response: ' + (json && json.message ? json.message : 'Unknown error'));
     }
   } catch (e) {
     setSyncStatus('Local Mode', 'bg-blue-300');
-    if (notify) alert('Could not reach cloud URL. Using local database.');
+    if (notify) alert('Could not reach cloud URL (' + (e.message || 'Network/CORS error') + '). Apps Script-ൽ "Who has access: Anyone" ആണെന്ന് ഉറപ്പാക്കുക.');
   }
 }
 
