@@ -93,8 +93,8 @@
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <h1 id="hdrMadrasaName" class="text-sm sm:text-lg md:text-xl font-extrabold tracking-tight leading-snug break-words">
-              SUNNIYYA HIGHER SECONDARY MADRASA - KV KAVU
+            <h1 id="hdrMadrasaName" class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight leading-snug break-words">
+              SUNNIYYA KV KAVU
             </h1>
             <span id="hdrRegBadge" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-500 text-navy-950 shrink-0">
               REG: 7842
@@ -172,7 +172,7 @@
           <h2 id="loginMadrasaTitle" class="text-base sm:text-lg font-extrabold leading-snug">
             SUNNIYYA HIGHER SECONDARY MADRASA - KV KAVU
           </h2>
-          <p class="text-[11px] text-blue-200 mt-1">KV KAVU • Digital Academic, Routine, Fee & Progress System</p>
+          <p class="text-[11px] text-blue-200 mt-1">Digital Academic & Student Excellence Portal</p>
         </div>
 
         <!-- Unified Single ID Login Form -->
@@ -633,7 +633,7 @@ function applyBranding() {
   const s = appState.settings;
   document.getElementById('hdrLogo').src = s.logoUrl;
   document.getElementById('loginLogo').src = s.logoUrl;
-  document.getElementById('hdrMadrasaName').textContent = s.madrasaName;
+  document.getElementById('hdrMadrasaName').textContent = (s.madrasaName || '').replace(/HIGHER SECONDARY MADRASA\s*-?\s*/i, '').trim() || 'SUNNIYYA KV KAVU';
   document.getElementById('loginMadrasaTitle').textContent = s.madrasaName;
   document.getElementById('hdrRegBadge').textContent = 'REG: ' + s.regNo;
   document.getElementById('loginRegNo').textContent = s.regNo;
