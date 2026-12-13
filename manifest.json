@@ -1,0 +1,25 @@
+{
+  "name": "SUNNIYYA KV KAVU - Smart ERP",
+  "short_name": "Sunniyya ERP",
+  "description": "Sunniyya Higher Secondary Madrasa - KV Kavu Smart ERP Portal",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06193D",
+  "theme_color": "#0B2D6B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
